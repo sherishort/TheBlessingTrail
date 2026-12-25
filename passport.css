@@ -1,0 +1,57 @@
+/* Blessing Passport page */
+.pp{max-width:860px}
+.pp .block > p{max-width:62ch}
+#map{height:min(62vh,460px);border-radius:10px;border:2px solid var(--gold-soft);margin-top:1rem;background:#e6efe3;z-index:0}
+.pp-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.8rem;margin-top:1rem}
+.pp-stats div{background:var(--green-deep);color:#fff;border-radius:8px;padding:1rem;text-align:center}
+.pp-stats b{display:block;font-family:'Playfair Display',serif;font-size:clamp(2rem,8vw,2.8rem);color:var(--gold-soft);line-height:1.1}
+.pp-stats span{font-size:0.9rem}
+.pp-hint{font-size:0.85rem;color:#6b6a58;margin-top:0.6rem}
+.pp-panel{background:#fff;border:1px solid rgba(27,58,43,0.14);border-radius:10px;padding:1.2rem;max-width:460px}
+.pp label{display:block;font-weight:600;font-size:0.95rem;margin:0.9rem 0 0.3rem;color:var(--green-deep)}
+.pp input,.pp textarea,dialog input,dialog textarea{width:100%;font:16px 'Inter',sans-serif;padding:0.7rem 0.85rem;border:1px solid rgba(27,58,43,0.25);border-radius:8px;background:#fff;color:var(--ink)}
+dialog label{display:block;font-weight:600;font-size:0.95rem;margin:0.9rem 0 0.3rem;color:var(--green-deep)}
+dialog textarea{min-height:84px;resize:vertical}
+.pp button,dialog button{font:600 1rem 'Inter',sans-serif;min-height:46px;border-radius:10px;cursor:pointer;padding:0 1.1rem}
+.pp button:focus-visible,dialog button:focus-visible,.pp input:focus-visible,dialog input:focus-visible,dialog textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pp-btn{background:var(--gold);color:#1b2a1e;border:0;width:100%;margin-top:1.1rem}
+.pp-btn:disabled{opacity:0.6}
+.pp-ghost{background:transparent;border:1px solid rgba(27,58,43,0.25);color:var(--green-deep)}
+.pp-tabs{display:flex;gap:0.5rem;margin:1rem 0 0.8rem;flex-wrap:wrap}
+.pp-tabs button{background:#fff;border:1px solid rgba(27,58,43,0.25);color:var(--green-deep)}
+.pp-tabs button.on{background:var(--green-deep);color:#fff;border-color:var(--green-deep)}
+.pp-msg{font-size:0.9rem;margin-top:0.7rem;color:var(--green)}
+.pp-msg.err{color:#a23a1d}
+.pp-hello{display:flex;justify-content:space-between;align-items:center;gap:0.8rem;margin-top:0.6rem}
+.pp-hello h3{font-size:1.4rem;color:var(--green-deep)}
+.pp-big{display:flex;flex-direction:column;align-items:center;gap:0.4rem;width:100%;background:var(--green-deep)!important;color:#fff!important;border:0;border-radius:14px!important;padding:1.3rem 1rem!important;margin:1rem 0 1.4rem;font-size:1.2rem!important}
+.pp-sub{font-size:1.1rem;color:var(--green-deep);margin-bottom:0.6rem}
+.pp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:0.8rem}
+.pp-stamp{background:#fff!important;border:1px dashed rgba(27,58,43,0.3)!important;border-radius:10px!important;padding:0.7rem 0.5rem!important;text-align:center;color:var(--ink);font:inherit!important;min-height:auto!important}
+.pp-stamp svg{width:100%;max-width:116px;height:auto}
+.pp-stamp p{font-size:0.82rem;color:#5c6656;margin-top:0.2rem;overflow-wrap:anywhere}
+.pp-empty{grid-column:1/-1}
+.pp-recent{background:#fff;border-left:3px solid var(--gold);border-radius:3px;padding:0.8rem 1rem;margin-bottom:0.6rem}
+.pp-recent .who{font-weight:600;color:var(--green-deep);font-size:0.95rem}
+.pp-recent .desc{font-size:0.92rem;color:#454f42;margin-top:0.15rem;overflow-wrap:anywhere}
+.pp-recent .date{font-size:0.78rem;color:#8a8570;margin-top:0.3rem}
+dialog{border:0;border-radius:16px;padding:0;width:calc(100% - 28px);max-width:440px;background:var(--cream);color:var(--ink)}
+dialog::backdrop{background:rgba(10,24,16,0.6)}
+.pp-dlg{padding:1.3rem}
+.pp-dlg h3{font-size:1.4rem;color:var(--green-deep)}
+.pp-choices{display:grid;gap:0.6rem;margin-top:0.8rem}
+.pp-choice{text-align:left;background:#fff;border:2px solid rgba(27,58,43,0.18);color:var(--green-deep);padding:0.6rem 0.9rem!important}
+.pp-choice small{display:block;font-weight:400;color:#5c6656;font-size:0.85rem}
+.pp-choice[aria-pressed="true"]{border-color:var(--gold);background:#fbf3d6}
+.pp-row{display:flex;gap:0.5rem;margin-top:1.1rem;flex-wrap:wrap}
+.pp-row button{flex:1}
+.pp-row .pp-btn{margin-top:0}
+.pp-yay{text-align:center}
+.pp-yay svg{width:170px;height:170px;animation:pp-thump .6s cubic-bezier(.2,1.6,.4,1) both}
+.pp-yay p{margin-top:0.4rem}
+@keyframes pp-thump{from{transform:scale(2.2) rotate(-14deg);opacity:0}to{transform:scale(1) rotate(-6deg);opacity:1}}
+@media (prefers-reduced-motion: reduce){.pp-yay svg{animation:none}}
+.pp-pin{background:none;border:0}
+.pp-pin img{width:30px;height:30px;filter:drop-shadow(0 2px 2px rgba(0,0,0,0.35))}
+.leaflet-popup-content{font:14px/1.45 'Inter',sans-serif}
+.leaflet-popup-content b{color:var(--green-deep)}

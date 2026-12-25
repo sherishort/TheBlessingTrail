@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blessing Passport — The Blessing Trail</title>
+<meta name="description" content="Collect a blessing stamp every time you receive a blessing or pass one along, and see blessings on the map.">
+<meta name="theme-color" content="#1b3a2b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Dancing+Script:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="passport.css">
+</head>
+<body>
+
+<header class="page-header">
+  <a href="index.html">
+    <span class="site-name">The Blessing Trail</span>
+    <span class="tagline">Two friends. An open road.</span>
+  </a>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About Us</a>
+  <a href="trail.html">The Trail</a>
+  <a href="passport.html" aria-current="page">Blessing Passport</a>
+  <a href="pass-it-on.html">Pass It On</a>
+  <a href="ideas.html">Blessing Ideas</a>
+  <a href="know-god.html">Know God</a>
+  <a href="songs.html">Songs</a>
+  <a href="testimonies.html">Testimonies</a>
+</nav>
+
+<main class="pp">
+
+  <section class="block" id="map-section">
+    <span class="kicker">The Blessing Map</span>
+    <h2>Blessings all over the map</h2>
+    <p>Every daisy is a blessing someone received or passed along. Tap one to read it.</p>
+    <div class="pp-stats">
+      <div><b id="totalCount">0</b><span>blessings stamped</span></div>
+      <div><b id="placeCount">0</b><span>towns blessed</span></div>
+    </div>
+    <div id="map" role="region" aria-label="Map of blessings"></div>
+    <p class="pp-hint" id="mapMsg">Loading the map…</p>
+  </section>
+
+  <section class="block" id="passport">
+    <span class="kicker">My Passport</span>
+    <h2>Get your blessing stamp</h2>
+
+    <div id="signedOut">
+      <p>Got a Blessing Trail card? You're part of the trail! Make a free passport, then stamp it every time you receive a blessing or pass one along.</p>
+      <div class="pp-tabs" role="tablist">
+        <button type="button" id="tabNew" class="on" aria-pressed="true">I'm new here</button>
+        <button type="button" id="tabBack" aria-pressed="false">I have a passport</button>
+      </div>
+      <form id="authForm" class="pp-panel" novalidate>
+        <div id="nameWrap">
+          <label for="firstName">First name</label>
+          <input id="firstName" autocomplete="given-name" maxlength="40" placeholder="Like Grace">
+        </div>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        <label for="pw">Password</label>
+        <input id="pw" type="password" autocomplete="new-password" required minlength="6" placeholder="At least 6 letters or numbers">
+        <button class="pp-btn" type="submit" id="authBtn">Make my passport</button>
+        <p class="pp-msg" id="authMsg" role="status"></p>
+      </form>
+    </div>
+
+    <div id="signedIn" hidden>
+      <div class="pp-hello"><h3 id="hello">Hi friend</h3><button type="button" class="pp-ghost" id="signOutBtn">Sign out</button></div>
+      <button type="button" class="pp-big" id="newStamp"><img src="daisy.svg" alt="" width="64" height="64"><span>Stamp my passport</span></button>
+      <h3 class="pp-sub">My stamps <span id="myCount" class="state-count"></span></h3>
+      <div class="pp-grid" id="myStamps"></div>
+      <p class="pp-hint">Tap a stamp to change its date, place or words.</p>
+    </div>
+  </section>
+
+  <section class="block" id="recent">
+    <span class="kicker">Lately on the Trail</span>
+    <h2>Recent blessings</h2>
+    <div id="recentList"></div>
+  </section>
+
+</main>
+
+<dialog id="stampDlg">
+  <form id="stampForm" class="pp-dlg">
+    <h3 id="dlgTitle">What happened?</h3>
+    <div class="pp-choices">
+      <button type="button" class="pp-choice" data-k="got" aria-pressed="true">I received a blessing<small>Someone blessed me</small></button>
+      <button type="button" class="pp-choice" data-k="gave" aria-pressed="false">I passed a blessing along<small>I blessed someone else</small></button>
+    </div>
+    <label for="sDate">When did it happen?</label>
+    <input id="sDate" type="date" required>
+    <label for="sTown">Town and state</label>
+    <input id="sTown" maxlength="60" required placeholder="Like Ocala, FL">
+    <label for="sNote">What happened? (everyone can read this)</label>
+    <textarea id="sNote" maxlength="280" placeholder="A stranger paid for my coffee and prayed with me"></textarea>
+    <p class="pp-msg" id="stampMsg" role="status"></p>
+    <div class="pp-row">
+      <button type="button" class="pp-ghost" id="cancelBtn">Cancel</button>
+      <button type="button" class="pp-ghost" id="delBtn" hidden>Delete</button>
+      <button type="submit" class="pp-btn" id="saveBtn">Stamp it</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="yayDlg">
+  <div class="pp-dlg pp-yay"><div id="yayStamp"></div><h3>Stamped!</h3><p>Thank you for being part of the trail. Now pass a blessing along.</p><button class="pp-btn" id="yayClose" type="button">Amen</button></div>
+</dialog>
+
+<footer>
+  The Blessing Trail — Sheri &amp; Kelly
+  <div class="contact">
+    <a href="https://wa.me/13524568974" target="_blank" rel="noopener">WhatsApp: (352) 456-8974</a>
+    <a href="mailto:TheBlessingTrail@gmail.com">TheBlessingTrail@gmail.com</a>
+    <a href="https://www.facebook.com/TheBlessingTrail" target="_blank" rel="noopener">Facebook: /TheBlessingTrail</a>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="passport.js"></script>
+</body>
+</html>
